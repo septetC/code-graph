@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="SpringBoot路由&菜单&Redis专用规则集"
+         xmlns="http://pmd.sourceforge.net/ruleset/6.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/6.0.0
+         http://pmd.sourceforge.net/ruleset/6.0.0/ruleset.xsd">
+
+    <!-- ========== 1、Controller 路由、接口 HTTP 相关 ========== -->
+    <rule ref="category/java/bestpractices.xml/AvoidDuplicateLiterals"/>
+    <rule ref="category/java/unusedcode.xml/UnusedFormalParameter"/>
+    <rule ref="category/java/empty.xml/EmptyIfStmt"/>
+    <rule ref="category/java/empty.xml/EmptyBlock"/>
+
+    <!-- ========== 2、菜单配置类、实体、配置文件规范 ========== -->
+    <rule ref="category/java/unusedcode.xml/UnusedPrivateField"/>
+    <rule ref="category/java/unusedcode.xml/UnusedLocalVariable"/>
+    <rule ref="category/java/codestyle.xml/FieldNamingConventions"/>
+
+    <!-- ========== 3、代码复杂度 防菜单树/路由逻辑爆炸 ========== -->
+    <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <properties>
+            <property name="threshold" value="15"/>
+        </properties>
+    </rule>
+
+    <!-- ========== 4、Redis 代码调用规范 ========== -->
+    <rule ref="category/java/unusedcode.xml/UnusedImports"/>
+    <rule ref="category/java/performance.xml/AvoidLongLoops"/>
+
+</ruleset>
